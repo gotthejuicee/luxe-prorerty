@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE PROPERTY | Елітна нерухомість</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700&family=Mr+Dafoe&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'dafoe': ['Mr Dafoe', 'cursive'],
+                    },
+                    colors: {
+                        'gold': '#D4AF37',
+                        'dark-gold': '#996515',
+                        'luxe-black': '#0A0A0A',
+                        'luxe-gray': '#1A1A1A',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'text-glow': 'text-glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'text-glow': {
+                            '0%': { 'text-shadow': '0 0 5px rgba(212, 175, 55, 0.5)' },
+                            '100%': { 'text-shadow': '0 0 20px rgba(212, 175, 55, 0.9)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        .hero-gradient {
+            background: radial-gradient(ellipse at center, rgba(26,26,26,0.8) 0%, rgba(10,10,10,1) 70%);
+        }
+        .gold-border-gradient {
+            border-image: linear-gradient(to right, transparent, #D4AF37, transparent) 1;
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1px #D4AF37;
+            text-stroke: 1px #D4AF37;
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .hover-glow:hover {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-luxe-black text-white font-montserrat overflow-x-hidden">
+<!-- Preloader -->
+<div id="preloader" class="fixed inset-0 bg-luxe-black z-50 flex items-center justify-center">
+    <div class="animate-spin rounded-full h-32 w-32 border-t-4 border-b-4 border-gold"></div>
+    <span class="absolute font-playfair text-2xl text-gold animate-pulse">LUXE PROPERTY</span>
+</div>
+
+<!-- Navigation -->
+<nav class="fixed w-full z-40 bg-luxe-black/90 backdrop-blur-md border-b border-gold/20">
+    <div class="container mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+            <a href="#" class="text-2xl font-playfair text-gold flex items-center">
+                <span class="text-3xl mr-2">L</span>
+                <span class="text-white">UXE</span>
+                <span class="text-gold ml-1">PROPERTY</span>
+            </a>
+
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-white hover:text-gold transition-all relative group">
+                    Головна
+                    <span class="absolute bottom-0 left-0 w-0 h-px bg-gold transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#" class="text-white hover:text-gold transition-all relative group">
+                    Каталог
+                    <span class="absolute bottom-0 left-0 w-0 h-px bg-gold transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#" class="text-white hover:text-gold transition-all relative group">
+                    Про нас
+                    <span class="absolute bottom-0 left-0 w-0 h-px bg-gold transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#" class="text-white hover:text-gold transition-all relative group">
+                    Контакти
+                    <span class="absolute bottom-0 left-0 w-0 h-px bg-gold transition-all group-hover:w-full"></span>
+                </a>
+            </div>
+
+            <div class="hidden md:block">
+                <button class="px-6 py-2 bg-gradient-to-r from-gold to-dark-gold text-luxe-black font-semibold rounded-sm hover:opacity-90 transition-all">
+                    Консультація
+                </button>
+            </div>
+
+            <button id="mobile-menu-button" class="md:hidden text-gold focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-luxe-gray py-4 px-6 border-t border-gold/20">
+        <div class="flex flex-col space-y-4">
+            <a href="#" class="text-white hover:text-gold">Головна</a>
+            <a href="#" class="text-white hover:text-gold">Каталог</a>
+            <a href="#" class="text-white hover:text-gold">Про нас</a>
+            <a href="#" class="text-white hover:text-gold">Контакти</a>
+            <button class="px-6 py-2 bg-gradient-to-r from-gold to-dark-gold text-luxe-black font-semibold rounded-sm mt-2">
+                Консультація
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 hero-gradient z-10"></div>
+    <div class="absolute inset-0 parallax" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+
+    <div class="container mx-auto px-6 relative z-20 text-center">
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-playfair font-bold mb-6">
+            <span class="text-white">Елітна</span>
+            <span class="text-gold animate-text-glow">нерухомість</span>
+        </h1>
+
+        <div class="max-w-3xl mx-auto mb-10">
+            <p class="text-lg md:text-xl text-gray-300 font-light leading-relaxed">
+                Ваш ексклюзивний доступ до найпрестижніших об'єктів нерухомості у світі.
+                Де пошук розкоші починається з досконалості.
+            </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <button class="px-8 py-3 bg-gradient-to-r from-gold to-dark-gold text-luxe-black font-semibold rounded-sm hover:scale-105 transition-all transform">
+                Переглянути пропозиції
+            </button>
+            <button class="px-8 py-3 border border-gold text-gold font-semibold rounded-sm hover:bg-gold/10 transition-all">
+                <i class="fas fa-play mr-2"></i> Відео презентація
+            </button>
+        </div>
+    </div>
+
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+        <a href="#properties" class="text-gold text-2xl">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </div>
+</section>
+
+<!-- Signature -->
+<div class="relative -mt-20 mb-20 z-30">
+    <div class="container mx-auto px-6">
+        <div class="bg-luxe-gray/90 backdrop-blur-md p-8 max-w-2xl mx-auto border border-gold/20 shadow-2xl">
+            <p class="text-center text-gray-300 italic mb-6">
+                "Ми не просто продаємо будинки, ми створюємо спадщину. Кожен об'єкт - це витвір мистецтва,
+                що поєднує в собі найвищі стандарти якості, неперевершений дизайн та виняткове розташування."
+            </p>
+            <div class="text-center">
+                <p class="font-dafoe text-3xl text-gold">Олександр Петренко</p>
+                <p class="text-gray-400 text-sm">Засновник та CEO Luxe Property</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Properties Section -->
+<section id="properties" class="py-20 bg-luxe-gray">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-playfair font-bold mb-4">
+                <span class="text-white">Ексклюзивні</span>
+                <span class="text-gold">пропозиції</span>
+            </h2>
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold to-transparent mx-auto my-6"></div>
+            <p class="max-w-2xl mx-auto text-gray-400">
+                Оберіть серед наших преміальних об'єктів, кожен з яких пройшов ретельний відбір
+                за критеріями якості, локації та інвестиційної привабливості.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Property 1 -->
+            <div class="group relative overflow-hidden bg-luxe-black border border-gold/20 hover-glow transition-all duration-500">
+                <div class="overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                         alt="Penthouse in Kyiv"
+                         class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="absolute top-4 right-4 bg-gold text-luxe-black px-3 py-1 text-sm font-semibold">
+                    TOP
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-playfair font-bold mb-2">Penthouse "Horizon"</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        <i class="fas fa-map-marker-alt text-gold mr-2"></i>
+                        Печерськ, Київ
+                    </p>
+                    <div class="flex justify-between text-sm mb-4">
+                        <span><i class="fas fa-bed text-gold mr-2"></i> 4 спальні</span>
+                        <span><i class="fas fa-bath text-gold mr-2"></i> 3 ванні</span>
+                        <span><i class="fas fa-vector-square text-gold mr-2"></i> 240 м²</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-4 border-t border-gold/20">
+                        <span class="text-2xl font-playfair text-gold">$1,850,000</span>
+                        <button class="text-sm border border-gold text-gold px-4 py-2 hover:bg-gold hover:text-luxe-black transition-all">
+                            Детальніше
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property 2 -->
+            <div class="group relative overflow-hidden bg-luxe-black border border-gold/20 hover-glow transition-all duration-500">
+                <div class="overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80"
+                         alt="Villa Marbella"
+                         class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="absolute top-4 right-4 bg-gold text-luxe-black px-3 py-1 text-sm font-semibold">
+                    NEW
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-playfair font-bold mb-2">Villa "Azure"</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        <i class="fas fa-map-marker-alt text-gold mr-2"></i>
+                        Марибель, Іспанія
+                    </p>
+                    <div class="flex justify-between text-sm mb-4">
+                        <span><i class="fas fa-bed text-gold mr-2"></i> 5 спалень</span>
+                        <span><i class="fas fa-bath text-gold mr-2"></i> 4 ванні</span>
+                        <span><i class="fas fa-vector-square text-gold mr-2"></i> 420 м²</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-4 border-t border-gold/20">
+                        <span class="text-2xl font-playfair text-gold">€3,200,000</span>
+                        <button class="text-sm border border-gold text-gold px-4 py-2 hover:bg-gold hover:text-luxe-black transition-all">
+                            Детальніше
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property 3 -->
+            <div class="group relative overflow-hidden bg-luxe-black border border-gold/20 hover-glow transition-all duration-500">
+                <div class="overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                         alt="Chalet Switzerland"
+                         class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-playfair font-bold mb-2">Chalet "Alpine"</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        <i class="fas fa-map-marker-alt text-gold mr-2"></i>
+                        Верб'є, Швейцарія
+                    </p>
+                    <div class="flex justify-between text-sm mb-4">
+                        <span><i class="fas fa-bed text-gold mr-2"></i> 6 спалень</span>
+                        <span><i class="fas fa-bath text-gold mr-2"></i> 5 ванних</span>
+                        <span><i class="fas fa-vector-square text-gold mr-2"></i> 580 м²</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-4 border-t border-gold/20">
+                        <span class="text-2xl font-playfair text-gold">CHF 8,500,000</span>
+                        <button class="text-sm border border-gold text-gold px-4 py-2 hover:bg-gold hover:text-luxe-black transition-all">
+                            Детальніше
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <button class="px-8 py-3 border border-gold text-gold font-semibold rounded-sm hover:bg-gold/10 transition-all group">
+                Переглянути весь каталог
+                <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-20 bg-luxe-black">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="p-6">
+                <div class="text-5xl font-playfair text-gold mb-4" data-count="150">0</div>
+                <div class="text-gray-400 uppercase text-sm tracking-wider">Престижних об'єктів</div>
+            </div>
+            <div class="p-6">
+                <div class="text-5xl font-playfair text-gold mb-4" data-count="27">0</div>
+                <div class="text-gray-400 uppercase text-sm tracking-wider">Країн світу</div>
+            </div>
+            <div class="p-6">
+                <div class="text-5xl font-playfair text-gold mb-4" data-count="98">0</div>
+                <div class="text-gray-400 uppercase text-sm tracking-wider">% задоволених клієнтів</div>
+            </div>
+            <div class="p-6">
+                <div class="text-5xl font-playfair text-gold mb-4" data-count="15">0</div>
+                <div class="text-gray-400 uppercase text-sm tracking-wider">Років досвіду</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-20 bg-luxe-gray">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-playfair font-bold mb-4">
+                <span class="text-white">Відгуки</span>
+                <span class="text-gold">клієнтів</span>
+            </h2>
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold to-transparent mx-auto my-6"></div>
+            <p class="max-w-2xl mx-auto text-gray-400">
+                Найкраща рекомендація - це задоволені клієнти. Ось що вони говорять про роботу з нами.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-luxe-black p-8 border border-gold/20 hover-glow transition-all">
+                <div class="text-gold text-2xl mb-4">"</div>
+                <p class="text-gray-300 mb-6">
+                    Професійний підхід на всіх етапах угоди. Дякую за те, що знайшли ідеальний варіант
+                    саме під мої запити та бюджет. Особливо вразив рівень конфіденційності.
+                </p>
+                <div class="flex items-center">
+                    <div class="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center mr-4">
+                        <i class="fas fa-user text-gold"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">Андрій Іваненко</h4>
+                        <p class="text-gray-500 text-sm">CEO TechSoft</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-luxe-black p-8 border border-gold/20 hover-glow transition-all">
+                <div class="text-gold text-2xl mb-4">"</div>
+                <p class="text-gray-300 mb-6">
+                    Купівля вілли через Luxe Property пройшла на вищому рівні. Менеджер супроводжував
+                    нас на всіх етапах, включаючи юридичні аспекти. Дуже задоволений результатом.
+                </p>
+                <div class="flex items-center">
+                    <div class="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center mr-4">
+                        <i class="fas fa-user text-gold"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">Ольга Семенюк</h4>
+                        <p class="text-gray-500 text-sm">Дизайнер інтер'єрів</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-luxe-black p-8 border border-gold/20 hover-glow transition-all">
+                <div class="text-gold text-2xl mb-4">"</div>
+                <p class="text-gray-300 mb-6">
+                    Як інвестор, я ціную експертну оцінку ринку, яку отримав від команди Luxe Property.
+                    Їхні рекомендації дозволили придбати об'єкт з великим потенціалом зростання вартості.
+                </p>
+                <div class="flex items-center">
+                    <div class="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center mr-4">
+                        <i class="fas fa-user text-gold"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">Максим Ковальчук</h4>
+                        <p class="text-gray-500 text-sm">Інвестор</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-32 bg-luxe-black relative overflow-hidden">
+    <div class="absolute inset-0 hero-gradient z-10"></div>
+    <div class="absolute inset-0 parallax" style="background-image: url('https://images.unsplash.com/photo-1560520031-3a4dc4e9de0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80'); opacity: 0.3;"></div>
+
+    <div class="container mx-auto px-6 relative z-20">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-5xl font-playfair font-bold mb-8">
+                <span class="text-white">Готові знайти свій</span>
+                <span class="text-gold animate-text-glow">ідеальний дім?</span>
+            </h2>
+            <p class="text-xl text-gray-300 mb-10">
+                Залиште свої контакти, і наш експерт зв'яжеться з вами для індивідуальної консультації.
+            </p>
+
+            <form class="flex flex-col md:flex-row gap-4 max-w-2xl mx-auto">
+                <input type="text" placeholder="Ваше ім'я" class="flex-grow px-6 py-3 bg-luxe-gray border border-gold/20 text-white focus:outline-none focus:ring-1 focus:ring-gold">
+                <input type="email" placeholder="Ваш email" class="flex-grow px-6 py-3 bg-luxe-gray border border-gold/20 text-white focus:outline-none focus:ring-1 focus:ring-gold">
+                <button type="submit" class="px-8 py-3 bg-gradient-to-r from-gold to-dark-gold text-luxe-black font-semibold hover:opacity-90 transition-all">
+                    Надіслати
+                </button>
+            </form>
+        </div>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="bg-luxe-gray pt-20 pb-10 border-t border-gold/20">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <h3 class="text-xl font-playfair text-gold mb-6">LUXE PROPERTY</h3>
+                <p class="text-gray-400 mb-6">
+                    Елітна нерухомість по всьому світу. Ми створюємо неперевершений досвід для наших клієнтів.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-gold transition-all">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gold transition-all">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gold transition-all">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gold transition-all">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-semibold mb-6 uppercase tracking-wider">Навігація</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-gray-400 hover:text-gold transition-all">Головна</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-gold transition-all">Каталог нерухомості</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-gold transition-all">Про компанію</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-gold transition-all">Блог</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-gold transition-all">Контакти</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-semibold mb-6 uppercase tracking-wider">Контакти</h4>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i class="fas fa-map-marker-alt text-gold mt-1 mr-3"></i>
+                        <span class="text-gray-400">вул. Хрещатик, 42<br>Київ, Україна</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-phone-alt text-gold mr-3"></i>
+                        <span class="text-gray-400">+380 44 123 4567</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-envelope text-gold mr-3"></i>
+                        <span class="text-gray-400">info@luxeproperty.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-semibold mb-6 uppercase tracking-wider">Розсилка</h4>
+                <p class="text-gray-400 mb-4">
+                    Підпишіться на нашу розсилку, щоб отримувати ексклюзивні пропозиції першими.
+                </p>
+                <form class="flex">
+                    <input type="email" placeholder="Ваш email" class="px-4 py-2 bg-luxe-black border border-gold/20 text-white focus:outline-none focus:ring-1 focus:ring-gold w-full">
+                    <button type="submit" class="bg-gold text-luxe-black px-4 hover:bg-dark-gold transition-all">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="pt-10 border-t border-gold/10">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                    &copy; 2025 LUXE PROPERTY. Всі права захищені.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-gold text-sm transition-all">Політика конфіденційності</a>
+                    <a href="#" class="text-gray-500 hover:text-gold text-sm transition-all">Умови використання</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top -->
+<a href="#" id="back-to-top" class="fixed bottom-8 right-8 bg-gold text-luxe-black w-12 h-12 rounded-full flex items-center justify-center opacity-0 invisible transition-all z-40 hover:bg-dark-gold">
+    <i class="fas fa-arrow-up"></i>
+</a>
+
+<script>
+    // Preloader
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            document.getElementById('preloader').style.opacity = '0';
+            document.getElementById('preloader').style.visibility = 'hidden';
+        }, 1000);
+    });
+
+    // Mobile Menu
+    document.getElementById('mobile-menu-button').addEventListener('click', function() {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Back to Top
+    window.addEventListener('scroll', function() {
+        var backToTop = document.getElementById('back-to-top');
+        if (window.pageYOffset > 300) {
+            backToTop.style.opacity = '1';
+            backToTop.style.visibility = 'visible';
+        } else {
+            backToTop.style.opacity = '0';
+            backToTop.style.visibility = 'hidden';
+        }
+    });
+
+    // Animated Counter
+    function animateCounters() {
+        const counters = document.querySelectorAll('[data-count]');
+        const speed = 200;
+
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-count');
+            const count = +counter.innerText;
+            const increment = target / speed;
+
+            if(count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(animateCounters, 1);
+            } else {
+                counter.innerText = target;
+            }
+        });
+    }
+
+    // Intersection Observer for animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                if (entry.target.id === 'properties') {
+                    animateCounters();
+                }
+                entry.target.classList.add('animate-fadeIn');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('section').forEach(section => {
+        observer.observe(section);
+    });
+</script>
+</body>
+</html>
